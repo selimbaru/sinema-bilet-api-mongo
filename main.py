@@ -1,14 +1,28 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
+from bson import json_util
 from fastapi import FastAPI
 
 from db import database
 from services import movie_service, session_service, ticket_service, user_service
 
 
+def ornek_veri_yukle():
+    dosya = Path(__file__).with_name("veri.json")
+    db = database.veritabani_al()
+    if not dosya.exists() or db.filmler.count_documents({}) > 0:
+        return
+    veri = json_util.loads(dosya.read_text(encoding="utf-8"))
+    for ad, belgeler in veri.items():
+        if belgeler:
+            db[ad].insert_many(belgeler)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    database.indeksleri_olustur()
+    if database.indeksleri_olustur():
+        ornek_veri_yukle()
     yield
 
 
