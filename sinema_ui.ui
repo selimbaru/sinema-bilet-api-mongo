@@ -1,0 +1,1260 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>960</width>
+    <height>640</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Sinema Bilet Uygulaması</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, QWidget {
+    background-color: #f4f6f9;
+    color: #0f172a;
+    font-family: "Segoe UI";
+    font-size: 13px;
+}
+
+/* --------- GİRİŞ SAYFASI (Koyu + Kraliyet Mavisi) --------- */
+QWidget#page {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #071124,
+        stop: 0.55 #0b1b3a,
+        stop: 1 #0249a8
+    );
+}
+
+QFrame#giris_kart {
+    background-color: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #dbe4f0;
+}
+
+QLabel#lbl_baslik {
+    background: transparent;
+    color: #026cdf;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+QLabel#lbl_giris_alt {
+    background: transparent;
+    color: #64748b;
+    font-size: 13px;
+}
+
+QLabel#lbl_durum {
+    background: transparent;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* --------- ÜST NAVBAR (Biletix Mavisi) --------- */
+QFrame#navbar {
+    background-color: #026cdf;
+    border: none;
+}
+
+QLabel#lbl_logo {
+    background: transparent;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+QLineEdit#txt_arama {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: none;
+    border-radius: 18px;
+    padding: 0px 16px;
+    font-size: 13px;
+}
+
+QLabel#lbl_kullanici {
+    background: transparent;
+    color: #e0f2fe;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btn_yenile,
+QPushButton#btn_biletlerim,
+QPushButton#btn_cikis {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 0px 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btn_yenile:hover,
+QPushButton#btn_biletlerim:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+QPushButton#btn_cikis {
+    background-color: #dc2626;
+    border: 1px solid #b91c1c;
+}
+
+QPushButton#btn_cikis:hover {
+    background-color: #ef4444;
+}
+
+/* --------- HERO BANNER (Biletix Siyah-Kırmızı-Lacivert Vitrin) --------- */
+QFrame#hero_banner {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 #090d16,
+        stop: 0.45 #111827,
+        stop: 0.8 #1e1b2e,
+        stop: 1 #2a0a12
+    );
+    border-radius: 14px;
+    border: 1px solid #1e293b;
+}
+
+QTextBrowser#txt_film_detay {
+    background: transparent;
+    color: #f8fafc;
+    border: none;
+    font-size: 14px;
+}
+
+QLabel#lbl_afis {
+    background-color: #0f172a;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+QComboBox#cmb_seanslar {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 0px 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #0f172a;
+    selection-background-color: #026cdf;
+    selection-color: #ffffff;
+}
+
+QPushButton#btn_koltuk_sec {
+    background-color: #026cdf;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0px 18px;
+}
+
+QPushButton#btn_koltuk_sec:hover {
+    background-color: #1d82f5;
+}
+
+/* --------- VİZYON LİSTE BÖLÜMÜ (Popüler Etkinlikler Tarzı) --------- */
+QLabel#lbl_bolum_baslik {
+    background: transparent;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+QListWidget#list_filmler {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+QListWidget#list_filmler::item {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 4px;
+}
+
+QListWidget#list_filmler::item:hover {
+    border: 1px solid #026cdf;
+    background-color: #eff6ff;
+}
+
+QListWidget#list_filmler::item:selected {
+    background-color: #026cdf;
+    color: #ffffff;
+    border: 1px solid #026cdf;
+}
+
+/* --------- GENEL INPUT &amp; BUTONLAR --------- */
+QLineEdit {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 14px;
+}
+
+QLineEdit:focus {
+    border: 2px solid #026cdf;
+    background-color: #ffffff;
+}
+
+QPushButton {
+    background-color: #026cdf;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #1d82f5;
+}
+
+QPushButton:pressed {
+    background-color: #0252aa;
+}
+
+QPushButton#btn_kayit,
+QPushButton#btn_geri,
+QPushButton#btn_bilet_geri {
+    background-color: #ffffff;
+    color: #026cdf;
+    border: 1.5px solid #026cdf;
+}
+
+QPushButton#btn_kayit:hover,
+QPushButton#btn_geri:hover,
+QPushButton#btn_bilet_geri:hover {
+    background-color: #eff6ff;
+}
+
+QPushButton#btn_bilet_iptal {
+    background-color: #dc2626;
+}
+
+QPushButton#btn_bilet_iptal:hover {
+    background-color: #ef4444;
+}
+
+/* --------- SAYFA 3 (KOLTUK) &amp; SAYFA 4 (BİLETLERİM) --------- */
+QFrame#koltuk_kart, QFrame#bilet_kart {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+QLabel#lbl_perde {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 #0f172a,
+        stop: 0.5 #1e293b,
+        stop: 1 #0f172a
+    );
+    color: #ffffff;
+    border-bottom: 4px solid #026cdf;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    padding: 8px;
+}
+
+QLabel#lbl_koltuk_bilgi {
+    background: transparent;
+    color: #475569;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QListWidget#list_biletler {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+QListWidget#list_biletler::item {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 4px;
+}
+
+QListWidget#list_biletler::item:selected {
+    background-color: #026cdf;
+    color: #ffffff;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layout_24">
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="page">
+       <layout class="QVBoxLayout" name="layout_6">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <item>
+         <spacer name="spacer_4">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item alignment="Qt::AlignHCenter">
+         <widget class="QFrame" name="giris_kart">
+          <property name="minimumSize">
+           <size>
+            <width>430</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>430</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="layout_3">
+           <property name="leftMargin">
+            <number>36</number>
+           </property>
+           <property name="topMargin">
+            <number>36</number>
+           </property>
+           <property name="rightMargin">
+            <number>36</number>
+           </property>
+           <property name="bottomMargin">
+            <number>36</number>
+           </property>
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lbl_baslik">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>46</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>46</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>sinema bilet</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_giris_alt">
+             <property name="text">
+              <string>Vizyondaki filmleri keşfet, koltuğunu anında seç.</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_1">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>8</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txt_ad_soyad">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>44</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>44</height>
+              </size>
+             </property>
+             <property name="placeholderText">
+              <string>Ad Soyad</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txt_email">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>44</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>44</height>
+              </size>
+             </property>
+             <property name="placeholderText">
+              <string>E-posta</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txt_sifre">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>44</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>44</height>
+              </size>
+             </property>
+             <property name="placeholderText">
+              <string>Şifre</string>
+             </property>
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_2" stretch="1,1">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>12</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="btn_giris">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>Giriş Yap</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_kayit">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>Kayıt Ol</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_durum">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>28</height>
+              </size>
+             </property>
+             <property name="text">
+              <string />
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="spacer_5">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_2">
+       <layout class="QVBoxLayout" name="layout_14" stretch="0,1">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="navbar">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>68</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>68</height>
+           </size>
+          </property>
+          <layout class="QHBoxLayout" name="layout_9" stretch="0,0,1,0,0,0,0,0">
+           <property name="leftMargin">
+            <number>28</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>28</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lbl_logo">
+             <property name="text">
+              <string>sinema bilet</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_7">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>12</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txt_arama">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>38</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>420</width>
+               <height>38</height>
+              </size>
+             </property>
+             <property name="placeholderText">
+              <string>Film, tür veya yönetmen ara...</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_8">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_kullanici">
+             <property name="text">
+              <string />
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_yenile">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>Yenile</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_biletlerim">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>Biletlerim</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_cikis">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>Çıkış Yap</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="layout_13" stretch="3,0,2">
+          <property name="leftMargin">
+           <number>28</number>
+          </property>
+          <property name="topMargin">
+           <number>22</number>
+          </property>
+          <property name="rightMargin">
+           <number>28</number>
+          </property>
+          <property name="bottomMargin">
+           <number>24</number>
+          </property>
+          <property name="spacing">
+           <number>18</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="hero_banner">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>330</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="layout_12" stretch="2,0">
+             <property name="leftMargin">
+              <number>36</number>
+             </property>
+             <property name="topMargin">
+              <number>26</number>
+             </property>
+             <property name="rightMargin">
+              <number>36</number>
+             </property>
+             <property name="bottomMargin">
+              <number>26</number>
+             </property>
+             <property name="spacing">
+              <number>30</number>
+             </property>
+             <item>
+              <layout class="QVBoxLayout" name="layout_11" stretch="1,0">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QTextBrowser" name="txt_film_detay">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="layout_10" stretch="1,0">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="spacing">
+                  <number>12</number>
+                 </property>
+                 <item>
+                  <widget class="QComboBox" name="cmb_seanslar">
+                   <property name="minimumSize">
+                    <size>
+                     <width>260</width>
+                     <height>44</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>44</height>
+                    </size>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btn_koltuk_sec">
+                   <property name="minimumSize">
+                    <size>
+                     <width>170</width>
+                     <height>44</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>170</width>
+                     <height>44</height>
+                    </size>
+                   </property>
+                   <property name="text">
+                    <string>Hemen Bilet Al</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </item>
+             <item alignment="Qt::AlignCenter">
+              <widget class="QLabel" name="lbl_afis">
+               <property name="minimumSize">
+                <size>
+                 <width>210</width>
+                 <height>300</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>210</width>
+                 <height>300</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>Film seçin</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_bolum_baslik">
+            <property name="text">
+             <string>Vizyondaki Filmler</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QListWidget" name="list_filmler">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>140</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_3">
+       <layout class="QVBoxLayout" name="layout_19">
+        <property name="leftMargin">
+         <number>60</number>
+        </property>
+        <property name="topMargin">
+         <number>34</number>
+        </property>
+        <property name="rightMargin">
+         <number>60</number>
+        </property>
+        <property name="bottomMargin">
+         <number>34</number>
+        </property>
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="koltuk_kart">
+          <layout class="QVBoxLayout" name="layout_18" stretch="0,1,0,0">
+           <property name="leftMargin">
+            <number>48</number>
+           </property>
+           <property name="topMargin">
+            <number>32</number>
+           </property>
+           <property name="rightMargin">
+            <number>48</number>
+           </property>
+           <property name="bottomMargin">
+            <number>32</number>
+           </property>
+           <property name="spacing">
+            <number>20</number>
+           </property>
+           <item alignment="Qt::AlignHCenter">
+            <widget class="QLabel" name="lbl_perde">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>46</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>640</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>PERDE</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QWidget" name="widget_koltuklar">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <layout class="QGridLayout" name="koltuk_grid">
+              <property name="spacing">
+               <number>14</number>
+              </property>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_koltuk_bilgi">
+             <property name="text">
+              <string>Boş: Gri  |  Seçili: Sarı  |  Dolu: Kırmızı</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_17">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>16</number>
+             </property>
+             <item>
+              <spacer name="spacer_15">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_geri">
+               <property name="minimumSize">
+                <size>
+                 <width>140</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>140</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>Geri</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_bilet_al">
+               <property name="minimumSize">
+                <size>
+                 <width>180</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>180</width>
+                 <height>44</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>Bilet Al</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="spacer_16">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_4">
+       <layout class="QVBoxLayout" name="layout_23" stretch="0,1,0">
+        <property name="leftMargin">
+         <number>60</number>
+        </property>
+        <property name="topMargin">
+         <number>34</number>
+        </property>
+        <property name="rightMargin">
+         <number>60</number>
+        </property>
+        <property name="bottomMargin">
+         <number>34</number>
+        </property>
+        <property name="spacing">
+         <number>18</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lbl_biletler_baslik">
+          <property name="text">
+           <string>Biletlerim</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background: transparent; font-size: 20px; font-weight: 800;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QListWidget" name="list_biletler">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_22">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <spacer name="spacer_20">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_bilet_iptal">
+            <property name="minimumSize">
+             <size>
+              <width>180</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>180</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Bileti İptal Et</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_bilet_geri">
+            <property name="minimumSize">
+             <size>
+              <width>170</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>170</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Vizyona Dön</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_21">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>
